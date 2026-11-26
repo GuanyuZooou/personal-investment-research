@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eef2ed">
+  <title>美股波段研究助手</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要内容</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>波段研究助手</a>
+      <nav aria-label="页面章节">
+        <a href="#backtest">样本外回测</a>
+        <a href="#opportunities">观察池</a>
+        <a href="#paper">模拟账本</a>
+        <a href="#sources">数据与成本</a>
+      </nav>
+      <span class="mode-pill" id="mode">正在连接</span>
+    </div>
+  </header>
+
+  <main class="container" id="main" tabindex="-1">
+    <section class="intro" id="top" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title">美股波段研究助手</h1>
+        <p>跟踪观察池、评估限价策略，并用虚拟资金记录模拟表现。</p>
+      </div>
+      <div class="safety-note">
+        <span class="safety-dot" aria-hidden="true"></span>
+        <strong>仅回测和模拟</strong>
+        <span>真实订单 0 笔</span>
+      </div>
+    </section>
+
+    <div class="data-banner" id="data-banner" data-tone="neutral">
+      <span class="banner-marker" aria-hidden="true"></span>
+      <p id="data-message" role="status">正在读取数据源与监控状态。</p>
+    </div>
+
+    <div class="summary-grid" aria-label="模拟账户概览">
+      <article class="metric"><h2>模拟净值</h2><strong id="paper-equity">—</strong><p id="paper-start">以美元计价</p></article>
+      <article class="metric"><h2>累计模拟盈亏</h2><strong id="paper-pnl">—</strong><p id="paper-return">收益率 —</p></article>
+      <article class="metric"><h2>可用虚拟资金</h2><strong id="paper-cash">—</strong><p id="paper-count">持仓 —</p></article>
+      <article class="metric"><h2>后台监控</h2><strong id="monitor-status">—</strong><p id="monitor-updated">等待首次检查</p></article>
+    </div>
+
+    <section class="section" id="backtest" aria-labelledby="backtest-title">
+      <div class="section-heading">
+        <div><h2 id="backtest-title">样本外回测</h2><p id="backtest-periods">按时间划分训练期与验证期。</p></div>
+        <button id="run-backtest" type="button" disabled>重新运行回测</button>
+      </div>
+      <p class="feedback" id="backtest-feedback" role="status" hidden></p>
+      <div class="backtest-grid">
+        <article class="panel chart-panel" aria-labelledby="curve-title">
+          <div class="panel-heading">
+            <div><h3 id="curve-title">验证期净值</h3><p id="chart-summary">等待回测数据</p></div>
+            <label class="chart-select" for="curve-symbol">标的 <select id="curve-symbol" disabled><option value="">—</option></select></label>
+          </div>
+          <div class="chart-box" id="chart-box">
+            <canvas id="equity-curve" role="img" aria-label="样本外回测净值随时间的变化" hidden></canvas>
+            <p id="chart-empty" class="empty chart-empty">暂无可绘制的净值序列。</p>
+            <span class="chart-tooltip" id="chart-tooltip" hidden></span>
+          </div>
+          <div id="chart-legend" class="chart-legend" hidden><span>策略净值</span><span id="legend-benchmark">买入持有净值</span></div>
+          <div id="chart-params" class="parameter-list" hidden></div>
+        </article>
+        <article class="panel notes-panel" aria-labelledby="monitor-title">
+          <div class="panel-heading"><div><h3 id="monitor-title">监控与通知</h3><p>当前本地进程</p></div></div>
+          <dl id="monitor-details" class="details">
+            <div><dt>监控频率</dt><dd id="monitor-frequency">—</dd></div>
+            <div><dt>最近检查</dt><dd id="monitor-last">—</dd></div>
+            <div><dt>预计下次检查</dt><dd id="monitor-next">—</dd></div>
+            <div><dt>手机通知</dt><dd id="monitor-notify">—</dd></div>
+          </dl>
+          <p class="inline-note" id="monitor-note">监控运行时会按配置读取行情并更新模拟账本。</p>
+          <p class="inline-error" id="monitor-error" hidden></p>
+        </article>
+      </div>
+      <article class="panel table-panel" aria-labelledby="rank-title">
+        <div class="panel-heading"><div><h3 id="rank-title">样本外表现排名</h3><p>按扣除设定成本后的验证期收益率排序。标的可切换上方曲线。</p></div><span id="rank-count" class="label">—</span></div>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="样本外表现排名，可横向滚动">
+          <table>
+            <thead><tr><th scope="col">标的</th><th scope="col">净收益率</th><th scope="col">净盈亏</th><th scope="col">持有基准</th><th scope="col">最大回撤</th><th scope="col">平仓数</th><th scope="col">胜率</th><th scope="col">买单成交率</th><th scope="col">未成交买单</th><th scope="col">单笔均值</th><th scope="col">训练净收益率</th></tr></thead>
+            <tbody id="rank-table"><tr><td class="empty" colspan="11">正在读取回测结果。</td></tr></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <section class="section" id="opportunities" aria-labelledby="opportunity-title">
+      <div class="section-heading"><div><h2 id="opportunity-title">观察池</h2><p>候选价由监控使用的策略参数计算。报价及模拟状态以程序最近检查为准。</p></div><span class="label" id="opportunity-count">—</span></div>
+      <div class="opportunity-grid" id="opportunity-grid"><p class="empty">正在读取观察池。</p></div>
+    </section>
+
+    <section class="section" id="paper" aria-labelledby="paper-title">
+      <div class="section-heading"><div><h2 id="paper-title">模拟账本</h2><p id="paper-description">以美元计价的虚拟资金、持仓和成交记录。</p></div></div>
+      <div class="paper-grid">
+        <article class="panel table-panel" aria-labelledby="positions-title">
+          <div class="panel-heading"><div><h3 id="positions-title">当前持仓</h3><p>价格和浮动盈亏以最近可用估值为准。</p></div></div>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="当前模拟持仓，可横向滚动"><table>
+            <thead><tr><th scope="col">标的</th><th scope="col">股数</th><th scope="col">买入价</th><th scope="col">估值价格</th><th scope="col">浮动盈亏</th></tr></thead>
+            <tbody id="position-table"><tr><td class="empty" colspan="5">等待模拟账本。</td></tr></tbody>
+          </table></div>
+        </article>
+        <article class="panel table-panel" aria-labelledby="trades-title">
+          <div class="panel-heading"><div><h3 id="trades-title">最近模拟成交</h3><p>时间按本机时区显示。</p></div></div>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="最近模拟成交，可横向滚动"><table>
+            <thead><tr><th scope="col">时间</th><th scope="col">标的</th><th scope="col">方向</th><th scope="col">股数</th><th scope="col">成交价</th><th scope="col">原因</th></tr></thead>
+            <tbody id="trade-table"><tr><td class="empty" colspan="6">等待模拟账本。</td></tr></tbody>
+          </table></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="sources" aria-labelledby="source-title">
+      <div class="section-heading"><div><h2 id="source-title">数据与成本</h2><p>以下口径随本地配置与数据源更新。</p></div></div>
+      <div class="source-grid">
+        <article class="panel notes-panel" aria-labelledby="source-method-title">
+          <div class="panel-heading"><div><h3 id="source-method-title">行情来源</h3></div></div>
+          <dl class="details">
+            <div><dt>当前数据源</dt><dd id="source-name">—</dd></div>
+            <div><dt>历史行情</dt><dd id="source-history">—</dd></div>
+            <div><dt>盘中行情</dt><dd id="source-intraday">—</dd></div>
+            <div><dt>延迟</dt><dd id="source-delay">—</dd></div>
+            <div><dt>行情费用</dt><dd id="source-price">—</dd></div>
+          </dl>
+        </article>
+        <article class="panel notes-panel" aria-labelledby="friction-title">
+          <div class="panel-heading"><div><h3 id="friction-title">策略成本参数</h3></div></div>
+          <dl class="details">
+            <div><dt>换汇费（单边）</dt><dd id="cost-fx">—</dd></div>
+            <div><dt>买卖价差（全宽）</dt><dd id="cost-spread">—</dd></div>
+            <div><dt>滑点（单边）</dt><dd id="cost-slippage">—</dd></div>
+            <div><dt>限价成交缓冲</dt><dd id="cost-limit">—</dd></div>
+          </dl>
+          <p class="inline-note" id="cost-note">限价触及和实际可成交是两回事。回测根据价格与设定缓冲估计成交。</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container"><span>美股波段研究助手</span><a href="#top">返回顶部 ↑</a></footer>
+</body>
+</html>

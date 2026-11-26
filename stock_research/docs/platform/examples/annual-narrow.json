@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "currency": "GBP",
+  "initial_gbp": "0",
+  "monthly_contribution_gbp": "40",
+  "horizon_months": 120,
+  "minimum_review_interval_months": 12,
+  "maximum_target_equity_pct": "100",
+  "allowed_asset_classes": ["global_equity"],
+  "maximum_drawdown_pct": null
+}

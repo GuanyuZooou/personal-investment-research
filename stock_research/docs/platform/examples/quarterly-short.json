@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "currency": "GBP",
+  "initial_gbp": "300",
+  "monthly_contribution_gbp": "80",
+  "horizon_months": 24,
+  "minimum_review_interval_months": 3,
+  "maximum_target_equity_pct": "60",
+  "allowed_asset_classes": ["global_equity", "gbp_hedged_bond"],
+  "maximum_drawdown_pct": "15"
+}

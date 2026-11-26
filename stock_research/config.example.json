@@ -1,0 +1,20 @@
+{
+  "mode": "sample",
+  "csv_path": "history.csv",
+  "history_start": null,
+  "history_end": null,
+  "lookback_years": 5,
+  "train_fraction": 0.70,
+  "minimum_train_trades": 8,
+  "starting_cash": 300,
+  "trade_budget": 30,
+  "poll_seconds": 60,
+  "max_quote_age_seconds": 180,
+  "notifications_enabled": false,
+  "costs": {
+    "fx_bps": 15,
+    "spread_bps": 4,
+    "slippage_bps": 5,
+    "limit_buffer_bps": 5
+  }
+}
