@@ -8,6 +8,8 @@ from zipfile import ZIP_STORED, ZipFile, ZipInfo
 
 
 PACKAGE = Path(__file__).resolve().parents[1]
+COMPARISON_SCREENSHOT = "docs/platform/media/plan-comparison.png"
+COMPARISON_VIDEO = "docs/platform/media/plan-comparison-demo.mp4"
 PUBLIC_FILES = (
     ".env.example",
     ".gitignore",
@@ -21,6 +23,8 @@ PUBLIC_FILES = (
     "docs/platform/examples/quarterly-balanced.json",
     "docs/platform/examples/quarterly-short.json",
     "docs/platform/implementation-plan.zh-CN.md",
+    COMPARISON_VIDEO,
+    COMPARISON_SCREENSHOT,
     "docs/platform/product-requirements.zh-CN.md",
     "docs/platform/prospective-protocol.zh-CN.md",
     "docs/platform/strategy-discovery.zh-CN.md",
@@ -88,7 +92,17 @@ ROOT_README = f"""# Personal Investment Research Platform
 
 English | [简体中文](README.zh-CN.md)
 
+![Live CLI results in the recording view using synthetic GBP data](stock_research/{COMPARISON_SCREENSHOT})
+
+[Watch the demo (about 30 seconds)](stock_research/{COMPARISON_VIDEO})
+
+The recording view displays results from the local CLI. The demo has English and Simplified Chinese captions.
+
 A local Python project for testing portfolio ideas against a GBP plan. The CLI screens a plan against a versioned strategy catalog. If the plan fits the implemented 60/40 equity-and-bond rule, it compares that rule with cash, broad-equity buy and hold, and staged dollar-cost averaging.
+
+## Project origin
+
+The project began by testing whether a US equity discount-entry rule was worth automating for small accounts. In the historical price-return backtest, the fixed rule was profitable in 2 of 14 complete test quarters and trailed a buy-and-hold benchmark sized to the strategy's training-period capital use in all 14. The project shifted to a plan-first workflow that compares explicit portfolio rules under the same cash flows and cost assumptions. [Historical study and reproducible example](stock_research/research_v2/README.md)
 
 ## Quickstart
 
@@ -101,8 +115,6 @@ Copy an example plan and edit its starting budget, contributions, horizon, and r
 ## Evidence and limitations
 
 The 60/40 comparison uses a deterministic synthetic price path and modeled fills and costs. Its returns and drawdown describe that fixture. Market-data and prospective validation are pending.
-
-The separate US equity discount-entry study was a historical price-return backtest. Its fixed rule was profitable in 2 of 14 complete test quarters and trailed the training-utilization hold benchmark in all 14. The study documents the historical cohort, execution assumptions, and alternative rules. [Historical study and reproducible example](stock_research/research_v2/README.md)
 
 ## Project documentation
 
@@ -118,7 +130,17 @@ ROOT_README_ZH = f"""# 个人投资研究平台
 
 [English](README.md) | 简体中文
 
+![录制视图展示命令行程序用合成英镑数据运行的结果](stock_research/{COMPARISON_SCREENSHOT})
+
+[观看演示（约 30 秒）](stock_research/{COMPARISON_VIDEO})
+
+录制视图展示本地命令行程序的运行结果，演示配有中英文字幕。
+
 这是一个在本地运行的 Python 项目，用英镑投资计划检验组合策略。命令行先用有版本记录的策略目录筛选计划。计划符合已实现的 60/40 股债规则时，再把该规则与持有现金、宽基股票买入持有和分批定投比较。
+
+## 项目缘起
+
+项目起初研究小额账户的美股折价入场规则是否值得自动化。在历史价格收益回测的 14 个完整测试季度中，固定规则仅 2 季盈利，且每季都落后于按训练期资金占用配置的买入持有基准。项目由此改为先从投资计划出发，在相同现金流和费用假设下，比较规则明确的组合与基准。 [历史研究与可复现示例](stock_research/research_v2/README.md)
 
 ## 快速开始
 
@@ -131,8 +153,6 @@ ROOT_README_ZH = f"""# 个人投资研究平台
 ## 证据与局限
 
 60/40 比较使用可复现的合成价格路径、模拟成交和估算成本。收益和回撤只反映这一示例。真实行情和前瞻验证仍待开展。
-
-独立的美股折价入场研究采用历史价格收益。在 14 个完整测试季度中，固定规则有 2 季盈利，并在 14 季中均落后于按训练期资金占用配置的持有基准。研究说明记录了历史候选池、成交假设和替代规则。 [历史研究与可复现示例](stock_research/research_v2/README.md)
 
 ## 项目文档
 

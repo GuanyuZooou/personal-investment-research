@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "file_count": 69,
+  "file_count": 71,
   "files": [
     {
       "path": ".gitignore",
@@ -14,13 +14,13 @@
     },
     {
       "path": "README.md",
-      "sha256": "0ead895532b273c7b89e80282810e334ad79df2bc934cdbea176ae20c94f4909",
-      "bytes": 2538
+      "sha256": "1f85c20170e13be2cead98dd2e593e9f6fcd4b220845b5cde2fc60dcf2948df6",
+      "bytes": 3037
     },
     {
       "path": "README.zh-CN.md",
-      "sha256": "1d3635896d045473d14f16c27f783d5691af014c903798f6de3d8a13ff502abd",
-      "bytes": 2340
+      "sha256": "d9c4463d8c7747c2014b983245836de2ebe587400681011748d2ffdb112f9805",
+      "bytes": 2770
     },
     {
       "path": "stock_research/.env.example",
@@ -81,6 +81,16 @@
       "path": "stock_research/docs/platform/implementation-plan.zh-CN.md",
       "sha256": "bda773299225804b207127804f849bcd7968d10073c59a408683c942e33338fc",
       "bytes": 3714
+    },
+    {
+      "path": "stock_research/docs/platform/media/plan-comparison-demo.mp4",
+      "sha256": "b39e5b1bfcec4063fed248faf22fdbf7a1b819e7b6c5632199c28cc6ffb45e39",
+      "bytes": 1058852
+    },
+    {
+      "path": "stock_research/docs/platform/media/plan-comparison.png",
+      "sha256": "99914393de032286293bfeb92fcfec5f4f26683596b628a943ea2950e97649b1",
+      "bytes": 60928
     },
     {
       "path": "stock_research/docs/platform/product-requirements.zh-CN.md",
@@ -159,8 +169,8 @@
     },
     {
       "path": "stock_research/platform/release_preview.py",
-      "sha256": "3a1e38afb813640e5f2ed89fbcb056bb51dc54d30479fb9ea9b7c54e2221f8b0",
-      "bytes": 10119
+      "sha256": "831ddb3acd120b5542681be75c8590effe42cba29246da7c565a84cdd66933c0",
+      "bytes": 11145
     },
     {
       "path": "stock_research/platform/strategies.json",
@@ -324,8 +334,8 @@
     },
     {
       "path": "stock_research/tests/test_platform_release_preview.py",
-      "sha256": "8c25c844397cbf394fc80e86d85aa9b0952704da8a82af8fd0507fb256c13a9c",
-      "bytes": 2564
+      "sha256": "2e8a9889bbb0c66afa0cec8f83340df8e79283daf9a283d97178633a6e061e01",
+      "bytes": 3447
     },
     {
       "path": "stock_research/tests/test_validation_v2.py",
