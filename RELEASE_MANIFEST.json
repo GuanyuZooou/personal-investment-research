@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "file_count": 71,
+  "file_count": 72,
   "files": [
     {
       "path": ".gitignore",
@@ -14,13 +14,13 @@
     },
     {
       "path": "README.md",
-      "sha256": "1f85c20170e13be2cead98dd2e593e9f6fcd4b220845b5cde2fc60dcf2948df6",
-      "bytes": 3037
+      "sha256": "1c5f3e5ac32a96c5eb3937ee7f58e034837981f1e1174fda7ec14b573e9ecacf",
+      "bytes": 5984
     },
     {
       "path": "README.zh-CN.md",
-      "sha256": "d9c4463d8c7747c2014b983245836de2ebe587400681011748d2ffdb112f9805",
-      "bytes": 2770
+      "sha256": "00fe609bcedffeae0b19039b0af6bc68c08121201fae6317d46d1afbd30368ab",
+      "bytes": 5522
     },
     {
       "path": "stock_research/.env.example",
@@ -59,8 +59,8 @@
     },
     {
       "path": "stock_research/docs/platform/development-record.md",
-      "sha256": "109eb3bf2243e20fcf4026e29cc8e1cf034b594d4dea30167e7c3fa852f116f6",
-      "bytes": 5020
+      "sha256": "c8307e3d4fd49bbc978555f9ee3274f13b7e1b05f6f4157c8a92925167bf2b67",
+      "bytes": 6638
     },
     {
       "path": "stock_research/docs/platform/examples/annual-narrow.json",
@@ -81,6 +81,11 @@
       "path": "stock_research/docs/platform/implementation-plan.zh-CN.md",
       "sha256": "bda773299225804b207127804f849bcd7968d10073c59a408683c942e33338fc",
       "bytes": 3714
+    },
+    {
+      "path": "stock_research/docs/platform/media/historical-walk-forward.png",
+      "sha256": "c6325e3a8614bd12464bf7a4afa3499546d30771b2a6ed2abae4c49fc0abdefb",
+      "bytes": 511478
     },
     {
       "path": "stock_research/docs/platform/media/plan-comparison-demo.mp4",
@@ -169,8 +174,8 @@
     },
     {
       "path": "stock_research/platform/release_preview.py",
-      "sha256": "831ddb3acd120b5542681be75c8590effe42cba29246da7c565a84cdd66933c0",
-      "bytes": 11145
+      "sha256": "5a1510dc862087974cf086baeea34273f1d3483dcab9db26f735eb001a5d5c1f",
+      "bytes": 17233
     },
     {
       "path": "stock_research/platform/strategies.json",
@@ -219,8 +224,8 @@
     },
     {
       "path": "stock_research/research_v2/README.md",
-      "sha256": "a6c94f77b2923ce9e12c212faa04c7ff9f4ab95d2120d55764cd255c21877481",
-      "bytes": 15080
+      "sha256": "c93236453c2bf67fdd0cae40dcb548fb114db78c1d19025ccbf00c6928092a83",
+      "bytes": 16125
     },
     {
       "path": "stock_research/research_v2/__init__.py",
@@ -334,8 +339,8 @@
     },
     {
       "path": "stock_research/tests/test_platform_release_preview.py",
-      "sha256": "2e8a9889bbb0c66afa0cec8f83340df8e79283daf9a283d97178633a6e061e01",
-      "bytes": 3447
+      "sha256": "05c8078e535a06d893ecfb300a93f97b2b09116886d6eaacf5cf6077d3a2172d",
+      "bytes": 3631
     },
     {
       "path": "stock_research/tests/test_validation_v2.py",
