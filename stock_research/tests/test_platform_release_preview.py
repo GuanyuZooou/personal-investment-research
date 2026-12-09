@@ -9,20 +9,19 @@ from stock_research.platform import release_preview
 
 SCREENSHOT = "stock_research/docs/platform/media/plan-comparison.png"
 VIDEO = "stock_research/docs/platform/media/plan-comparison-demo.mp4"
+CHART = "stock_research/docs/platform/media/historical-walk-forward.png"
 
 
 class ReleasePreviewTests(unittest.TestCase):
-    def test_bilingual_readmes_place_preview_media_before_the_introduction(self):
-        for readme, heading in (
-            (release_preview.ROOT_README, "## Project origin"),
-            (release_preview.ROOT_README_ZH, "## 项目缘起"),
+    def test_bilingual_readmes_lead_with_the_problem_and_offer_the_same_media(self):
+        for readme, opening_question in (
+            (release_preview.ROOT_README, "Can I test an investment idea before putting real money behind it?"),
+            (release_preview.ROOT_README_ZH, "投入真金白银之前，我能先检验一下这个投资想法吗？"),
         ):
-            _, _, screenshot, demo, rest = readme.split("\n\n", 4)
-            self.assertTrue(screenshot.startswith("!["))
-            self.assertTrue(screenshot.endswith(f"({SCREENSHOT})"))
-            self.assertTrue(demo.startswith("["))
-            self.assertTrue(demo.endswith(f"({VIDEO})"))
-            self.assertIn(heading, rest)
+            intro, _, details = readme.partition("\n## ")
+            self.assertLess(intro.index(opening_question), intro.index(f"]({VIDEO}?raw=true)"))
+            self.assertIn(f"]({SCREENSHOT})", intro)
+            self.assertIn(f"]({CHART})", details)
 
     def test_archive_contains_only_allowlisted_files_and_rebuilds_byte_for_byte(self):
         runtime = release_preview.PACKAGE / ".runtime"
@@ -48,6 +47,7 @@ class ReleasePreviewTests(unittest.TestCase):
             chinese = archive.read("README.zh-CN.md").decode("utf-8")
             self.assertEqual(archive.read(SCREENSHOT)[:8], b"\x89PNG\r\n\x1a\n")
             self.assertEqual(archive.read(VIDEO)[4:8], b"ftyp")
+            self.assertEqual(archive.read(CHART)[:8], b"\x89PNG\r\n\x1a\n")
             self.assertIn("[简体中文](README.zh-CN.md)", english)
             self.assertIn("[English](README.md)", chinese)
             self.assertIn("[MIT License](LICENSE)", english)

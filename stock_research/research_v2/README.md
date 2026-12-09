@@ -69,6 +69,14 @@ The pinned daily study used 41,738 split-adjusted US stock and ETF bars across 3
 
 Each fold starts with $300 in simulated cash and uses price returns. The historical cohort is subject to survivorship and vendor revision risk. Fourteen missing symbol-sessions remain unfilled, and daily OHLC limits the ability to infer fill order. Part of the historical sample had already been inspected before this study. Treat these figures as historical evidence about this model. The full local report is in `.runtime/walk-forward-v2/findings.zh-CN.md` under `stock_research/`.
 
+## Historical chart provenance
+
+[Walk-forward results chart](../docs/platform/media/historical-walk-forward.png) is the project’s original aggregate figure from the pinned daily study. It charts the simulated portfolio-level results of the 14 completed test quarters. The tick for the incomplete 2026 Q4 test has no data points.
+
+Personal Investment Research generated the figure with `research_v2.artifacts.plot_tables` from the verified local `oos.csv` export. Inputs are split-adjusted daily observations from the [DoltHub `post-no-preference/stocks` database](https://www.dolthub.com/repositories/post-no-preference/stocks) at `njs8j85h7atjqje4ldfu4c4lillpka3t`. The chart shows modeled quarterly results aggregated from those inputs. The database and this chart are shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [Data processing and source audit](../repro_data/DATA_SOURCES.md)
+
+The published PNG matches the local research figure byte for byte. Its SHA-256 is `c6325e3a8614bd12464bf7a4afa3499546d30771b2a6ed2abae4c49fc0abdefb`. The source export `oos.csv` has SHA-256 `94a30107f9a2c74c1b947c91176e5a72d76121669c0ff15ddb42d3efa1862a92`.
+
 ## Frozen research protocol
 
 - **Eligibility.** At each quarterly cutoff use the preceding 60 scheduled sessions only, with at least 90% turnover and adjacent-return coverage. Require at least $25 million median daily dollar volume, annualized close-to-close volatility from 15% to 90%, and a round-trip cost proxy no more than 75 bps. Rank qualifying historical cohort members by modeled costs, then liquidity and symbol. Keep at most ten for the portfolio. Cost tiers use trailing turnover and are hypotheses about execution, with no historical quotes inferred from daily OHLC.
@@ -103,4 +111,4 @@ python -m unittest discover -s stock_research/tests -p 'test_*v2.py' -v
 
 Regression tests use fabricated prices to isolate leakage, screening dates, drawdown and ledger arithmetic, intrabar ambiguity, cash constraints and calendar gaps. The export verifier independently reconstructs returns, drawdown, capital utilization, trade frequency and benchmark denominators from the saved ledger and trades. Use the synthetic walkthrough as an end-to-end smoke test before sharing changes.
 
-A future public checkout can include `stock_research/__init__.py`, `stock_research/research_v2/`, the permitted data acquisition code in `stock_research/repro_data/`, and the corresponding tests. The generated example comes from source code. Keep `.runtime/`, vendor samples, caches, local settings, account files and any credential files outside the publication set. Review vendor terms before copying market data into a public repository.
+The public checkout includes the research code, data acquisition tools, tests, a generated example and the attributed historical chart. `.runtime/`, vendor samples, caches, local settings, account files and credential files stay local. Review vendor terms before copying market data into a public repository.

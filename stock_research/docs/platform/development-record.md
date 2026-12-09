@@ -8,8 +8,9 @@
 | Plan-screen increment, catalog 0.2.0 | Added an offline, versioned plan input and explicit candidate and exclusion reports. The examples cover a structural match and an empty shortlist. | [Reuse instructions](README.md#reuse-with-a-different-plan) · [Example plan](examples/quarterly-balanced.json) |
 | Plan comparison preview | Added a continuous, cash-flow-aware synthetic GBP ledger for 60/40 and three matched controls. Users can change horizon, funding and cost assumptions in a reproducible comparison. Added a local GitHub archive builder with a source allowlist. | [Comparison instructions](README.md#compare-a-plan-with-three-controls) · [Second example](examples/quarterly-short.json) |
 | Bilingual research preview | The owner approved a public MIT release with English and Simplified Chinese entry points. The release inventory limits the archive to source, documentation, tests and shareable examples. | [Release builder](../../platform/release_preview.py) · [Package verification](../../tests/test_platform_release_preview.py) |
+| Public presentation, December 2026 | Reframed the bilingual landing pages around the owner’s first investing question, the negative historical result, and a reproducible change to the example plan. Added the attributed original research chart. | [English entry](../../../README.md) · [简体中文入口](../../../README.zh-CN.md) · [Chart provenance](../../research_v2/README.md#historical-chart-provenance) |
 
-The prior records summarize inspectable files and study outputs. The workspace does not provide a Git commit history for those stages.
+The pre-public records summarize inspectable files and study outputs. Git history begins with the public research preview.
 
 | Area | Human contribution | ChatGPT/Codex contribution |
 | --- | --- | --- |
@@ -31,3 +32,9 @@ Future releases should record the rule version, repository revision, data manife
 The user identified reuse by other readers as a publication goal. Codex implemented the plan input, structural screening and portable documentation. The test fixtures exercise reusable account constraints and the boundary between screening and validation. Historical portfolio results and later evidence against a reader's plan require separate evaluation.
 
 The user authorized the minimum end-to-end comparison. Codex implemented the shared synthetic market path, 60/40 rules, controls, return accounting and archive builder. Independent verification re-derived cash, shares, terminal value, time-weighted return and drawdown from the ledgers. Real input approval and source licensing remain separate milestones.
+
+## Public presentation review
+
+The previous landing page opened with a screenshot, a video file link and a CLI feature description. The revised English and Chinese entry pages lead with the research question and the result that changed the project. Readers can download the demo, open the historical evidence, or run the example. The text walkthrough records the same change shown in the video, from 60 to 24 months with the monthly deposit fixed. The study links lead to the method, the original aggregate figure and its data source. Both entry pages expose the same actions in their own language.
+
+Career Intelligence Lab and Palette Lab use their public sites to offer examples that visitors can act on in a browser. Here the public repository is the landing page and the reproducible comparison runs locally. A separate static page would mostly duplicate the same story and media. The bilingual README can be revised as one release with the example and evidence. First-visit comprehension still needs direct observation with readers. [Public project presentation guide](https://github.com/GuanyuZooou/career-intelligence-lab/blob/75d39b812609e8f065d05454c82037de0194e423/docs/public-project-presentation.md)
